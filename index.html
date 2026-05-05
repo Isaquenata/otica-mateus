@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ótica Mateus — Sua Nova Visão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- ===== CURSOR CUSTOMIZADO ===== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#home" class="header__logo">
+        <span class="header__logo-mark">◈</span>
+        <span class="header__logo-text">Ótica <em>Mateus</em></span>
+      </a>
+      <nav class="header__nav" id="headerNav">
+        <a href="#sobre" class="header__link">Sobre</a>
+        <a href="#servicos" class="header__link">Serviços</a>
+        <a href="#agendamento" class="header__link">Agendar</a>
+        <a href="#contato" class="header__link">Contato</a>
+      </nav>
+      <a href="https://wa.me/5500000000000" target="_blank" class="header__cta">
+        Fale Conosco
+      </a>
+      <button class="header__burger" id="burgerBtn" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero__noise" aria-hidden="true"></div>
+    <div class="hero__grid-lines" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">
+        <span class="hero__eyebrow-line"></span>
+        Sua nova visão começa aqui
+        <span class="hero__eyebrow-line"></span>
+      </p>
+      <h1 class="hero__title">
+        Ver o mundo<br />
+        <em>com estilo.</em>
+      </h1>
+      <p class="hero__subtitle">
+        Óculos que expressam quem você é. Atendimento personalizado,
+        marcas exclusivas e exame de vista completo em um só lugar.
+      </p>
+      <div class="hero__actions">
+        <a href="#agendamento" class="btn btn--gold">Agendar Consulta</a>
+        <a href="#servicos" class="btn btn--outline">Nossos Serviços</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__frame">
+        <div class="hero__frame-inner">
+          <!-- Ilustração SVG de óculos estilizados -->
+          <svg class="hero__glasses-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d4af37"/>
+                <stop offset="50%" stop-color="#f5e06e"/>
+                <stop offset="100%" stop-color="#b8860b"/>
+              </linearGradient>
+              <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(212,175,55,0.15)"/>
+                <stop offset="100%" stop-color="rgba(212,175,55,0.04)"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Haste esquerda -->
+            <line x1="2" y1="95" x2="68" y2="110" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+            <!-- Haste direita -->
+            <line x1="332" y1="110" x2="398" y2="95" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Lente esquerda — quadrada arredondada -->
+            <rect x="30" y="50" width="140" height="115" rx="22" fill="url(#lensGrad)" stroke="url(#goldGrad)" stroke-width="3.5" filter="url(#glow)"/>
+            <!-- Reflexo lente esquerda -->
+            <path d="M52 68 Q80 58 110 65" stroke="rgba(255,240,150,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M48 82 Q60 76 76 79" stroke="rgba(255,240,150,0.3)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Lente direita -->
+            <rect x="230" y="50" width="140" height="115" rx="22" fill="url(#lensGrad)" stroke="url(#goldGrad)" stroke-width="3.5" filter="url(#glow)"/>
+            <!-- Reflexo lente direita -->
+            <path d="M252 68 Q280 58 310 65" stroke="rgba(255,240,150,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M248 82 Q260 76 276 79" stroke="rgba(255,240,150,0.3)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Ponte central -->
+            <path d="M170 107 Q200 90 230 107" stroke="url(#goldGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Detalhe central da ponte -->
+            <circle cx="200" cy="96" r="5" fill="url(#goldGrad)" opacity="0.8"/>
+
+            <!-- Parafusos decorativos -->
+            <circle cx="32" cy="52" r="4" fill="url(#goldGrad)" opacity="0.9"/>
+            <circle cx="168" cy="52" r="4" fill="url(#goldGrad)" opacity="0.9"/>
+            <circle cx="232" cy="52" r="4" fill="url(#goldGrad)" opacity="0.9"/>
+            <circle cx="368" cy="52" r="4" fill="url(#goldGrad)" opacity="0.9"/>
+          </svg>
+
+          <div class="hero__frame-label">
+            <span>Coleção 2025</span>
+            <span class="hero__frame-dot"></span>
+            <span>Armações Exclusivas</span>
+          </div>
+        </div>
+
+        <!-- Partículas decorativas -->
+        <div class="hero__particle hero__particle--1">◈</div>
+        <div class="hero__particle hero__particle--2">✦</div>
+        <div class="hero__particle hero__particle--3">◆</div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero__scroll">
+      <span class="hero__scroll-line"></span>
+      <span class="hero__scroll-text">scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="sobre" id="sobre">
+    <div class="sobre__container">
+      <div class="sobre__badge">Nossa história</div>
+
+      <div class="sobre__layout">
+        <div class="sobre__visual">
+          <div class="sobre__card sobre__card--main">
+            <div class="sobre__icon-large">👁</div>
+            <p class="sobre__quote">
+              "Enxergar bem é o primeiro passo para viver melhor."
+            </p>
+          </div>
+          <div class="sobre__card sobre__card--stat">
+            <strong>+5.000</strong>
+            <span>Clientes atendidos</span>
+          </div>
+          <div class="sobre__card sobre__card--stat sobre__card--stat2">
+            <strong>10 anos</strong>
+            <span>de experiência</span>
+          </div>
+        </div>
+
+        <div class="sobre__text">
+          <h2 class="sobre__title">
+            Muito mais que<br /><em>uma ótica.</em>
+          </h2>
+          <p class="sobre__desc">
+            A Ótica Mateus nasceu da paixão por unir saúde visual e moda. 
+            Aqui você encontra um atendimento acolhedor, profissionais qualificados 
+            e uma curadoria de armações para todos os estilos — do clássico ao contemporâneo.
+          </p>
+          <p class="sobre__desc">
+            Localizada no coração da cidade, somos referência em exames de vista, 
+            adaptação de lentes e consultoria de estilo para óculos.
+          </p>
+          <div class="sobre__pillars">
+            <div class="sobre__pillar">
+              <span class="sobre__pillar-icon">◈</span>
+              <span>Qualidade</span>
+            </div>
+            <div class="sobre__pillar">
+              <span class="sobre__pillar-icon">◈</span>
+              <span>Cuidado</span>
+            </div>
+            <div class="sobre__pillar">
+              <span class="sobre__pillar-icon">◈</span>
+              <span>Estilo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVIÇOS ===== -->
+  <section class="servicos" id="servicos">
+    <div class="servicos__container">
+      <div class="servicos__header">
+        <div class="servicos__badge">O que fazemos</div>
+        <h2 class="servicos__title">Serviços <em>completos</em><br />para sua visão</h2>
+      </div>
+
+      <div class="servicos__grid">
+
+        <div class="servico-card" data-index="01">
+          <div class="servico-card__number">01</div>
+          <div class="servico-card__icon">🔬</div>
+          <h3 class="servico-card__title">Exame de Vista</h3>
+          <p class="servico-card__desc">
+            Avaliação completa da saúde ocular com equipamentos modernos. 
+            Detectamos miopia, astigmatismo, hipermetropia e muito mais.
+          </p>
+          <span class="servico-card__tag">Gratuito na compra</span>
+        </div>
+
+        <div class="servico-card" data-index="02">
+          <div class="servico-card__number">02</div>
+          <div class="servico-card__icon">👓</div>
+          <h3 class="servico-card__title">Armações & Lentes</h3>
+          <p class="servico-card__desc">
+            Curadoria com as melhores marcas nacionais e internacionais. 
+            Lentes antirreflexo, fotossensíveis, blue cut e muito mais.
+          </p>
+          <span class="servico-card__tag">+200 modelos</span>
+        </div>
+
+        <div class="servico-card" data-index="03">
+          <div class="servico-card__number">03</div>
+          <div class="servico-card__icon">🕶️</div>
+          <h3 class="servico-card__title">Óculos de Sol</h3>
+          <p class="servico-card__desc">
+            Proteção UV com muito estilo. Trabalhamos com as principais 
+            marcas e também fazemos lentes de sol com grau.
+          </p>
+          <span class="servico-card__tag">Com e sem grau</span>
+        </div>
+
+        <div class="servico-card" data-index="04">
+          <div class="servico-card__number">04</div>
+          <div class="servico-card__icon">🔧</div>
+          <h3 class="servico-card__title">Manutenção</h3>
+          <p class="servico-card__desc">
+            Conserto de armações, troca de parafusos, ajuste de haste 
+            e limpeza ultrassônica profissional dos seus óculos.
+          </p>
+          <span class="servico-card__tag">Rápido e acessível</span>
+        </div>
+
+        <div class="servico-card" data-index="05">
+          <div class="servico-card__number">05</div>
+          <div class="servico-card__icon">👁️</div>
+          <h3 class="servico-card__title">Lentes de Contato</h3>
+          <p class="servico-card__desc">
+            Adaptação personalizada de lentes de contato com 
+            acompanhamento profissional para o seu conforto e saúde.
+          </p>
+          <span class="servico-card__tag">Adaptação inclusa</span>
+        </div>
+
+        <div class="servico-card servico-card--cta" data-index="06">
+          <p>Não sabe por onde começar?</p>
+          <h3>Fale com um<br /><em>especialista</em></h3>
+          <a href="#agendamento" class="btn btn--gold">Agendar agora</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AGENDAMENTO ===== -->
+  <section class="agendamento" id="agendamento">
+    <div class="agendamento__container">
+
+      <div class="agendamento__info">
+        <div class="agendamento__badge">Agende sua visita</div>
+        <h2 class="agendamento__title">
+          Reserve seu<br /><em>horário</em>
+        </h2>
+        <p class="agendamento__desc">
+          Atendimento personalizado do começo ao fim. 
+          Preencha o formulário e entraremos em contato para confirmar.
+        </p>
+        <div class="agendamento__horarios">
+          <div class="agendamento__horario">
+            <span class="agendamento__horario-day">Seg — Sex</span>
+            <span class="agendamento__horario-time">08h às 18h</span>
+          </div>
+          <div class="agendamento__horario">
+            <span class="agendamento__horario-day">Sábado</span>
+            <span class="agendamento__horario-time">08h às 13h</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="agendamento__form" id="agendamentoForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="ag-nome">Nome completo</label>
+            <input type="text" id="ag-nome" placeholder="João da Silva" />
+            <span class="form-field__error" id="err-nome"></span>
+          </div>
+          <div class="form-field">
+            <label for="ag-tel">WhatsApp</label>
+            <input type="tel" id="ag-tel" placeholder="(00) 00000-0000" />
+            <span class="form-field__error" id="err-tel"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="ag-servico">Serviço desejado</label>
+            <select id="ag-servico">
+              <option value="">Selecione...</option>
+              <option value="exame">Exame de vista</option>
+              <option value="armacao">Armações & Lentes</option>
+              <option value="sol">Óculos de Sol</option>
+              <option value="contato">Lentes de Contato</option>
+              <option value="manutencao">Manutenção</option>
+              <option value="outro">Outro</option>
+            </select>
+            <span class="form-field__error" id="err-servico"></span>
+          </div>
+          <div class="form-field">
+            <label for="ag-data">Data preferida</label>
+            <input type="date" id="ag-data" />
+            <span class="form-field__error" id="err-data"></span>
+          </div>
+        </div>
+        <div class="form-field form-field--full">
+          <label for="ag-obs">Observações (opcional)</label>
+          <textarea id="ag-obs" rows="3" placeholder="Conte mais sobre o que precisa..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--gold btn--full" id="submitBtn">
+          Confirmar Agendamento
+        </button>
+        <p class="agendamento__form-note">
+          ✦ Entraremos em contato em até 2 horas para confirmar
+        </p>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section class="contato" id="contato">
+    <div class="contato__container">
+      <div class="contato__header">
+        <div class="contato__badge">Onde estamos</div>
+        <h2 class="contato__title">Venha nos <em>visitar</em></h2>
+      </div>
+
+      <div class="contato__grid">
+        <div class="contato__item">
+          <span class="contato__icon">📍</span>
+          <div>
+            <strong>Endereço</strong>
+            <p>Rua Principal, 123 — Centro<br />Sua cidade, Estado</p>
+          </div>
+        </div>
+        <div class="contato__item">
+          <span class="contato__icon">📱</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <p>(00) 00000-0000</p>
+          </div>
+        </div>
+        <div class="contato__item">
+          <span class="contato__icon">📸</span>
+          <div>
+            <strong>Instagram</strong>
+            <p>@oticamateus.cn</p>
+          </div>
+        </div>
+        <div class="contato__item">
+          <span class="contato__icon">🕐</span>
+          <div>
+            <strong>Horário</strong>
+            <p>Seg–Sex: 08h às 18h<br />Sáb: 08h às 13h</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">
+        <span class="header__logo-mark">◈</span>
+        <span>Ótica <em>Mateus</em></span>
+      </div>
+      <p class="footer__copy">© 2025 Ótica Mateus · Todos os direitos reservados</p>
+      <a href="https://www.instagram.com/oticamateus.cn" target="_blank" class="footer__ig">
+        @oticamateus.cn
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===== BOTÃO WHATSAPP FLUTUANTE ===== -->
+  <a href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" fill="white">
+      <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.77L0 32l8.458-2.005A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.771-1.849l-.484-.287-5.02 1.189 1.21-4.896-.316-.502A13.27 13.27 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.87c-.398-.199-2.354-1.162-2.719-1.295-.365-.133-.631-.199-.897.199-.266.398-1.03 1.295-1.263 1.562-.232.266-.465.299-.863.1-.398-.199-1.68-.619-3.2-1.975-1.183-1.055-1.982-2.357-2.214-2.755-.232-.398-.025-.613.175-.812.18-.179.398-.465.597-.698.199-.232.266-.398.398-.664.133-.266.066-.498-.033-.697-.1-.199-.897-2.162-1.229-2.96-.324-.778-.654-.672-.897-.684l-.764-.013c-.266 0-.697.1-.1063.498-.365.398-1.396 1.362-1.396 3.322s1.43 3.853 1.629 4.12c.199.265 2.814 4.296 6.82 6.026.953.411 1.697.657 2.277.841.957.305 1.828.262 2.516.159.767-.114 2.354-.963 2.686-1.893.332-.93.332-1.727.232-1.893-.1-.165-.365-.265-.763-.464z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Modal de confirmação -->
+  <div class="modal-confirm" id="modalConfirm">
+    <div class="modal-confirm__box">
+      <div class="modal-confirm__icon">✦</div>
+      <h3>Agendamento Enviado!</h3>
+      <p id="modalMsg">Entraremos em contato em breve para confirmar seu horário.</p>
+      <button class="btn btn--gold" onclick="fecharModal()">Perfeito!</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
